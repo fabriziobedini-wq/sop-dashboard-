@@ -1,6 +1,6 @@
 [
  {
-  "id": "2026-11-29_BINANCE:ATOMUSDT_signal_S",
+  "id": "2026-11-30_BINANCE:ATOMUSDT_signal_S",
   "doc": {
    "symbol": "BINANCE:ATOMUSDT",
    "cls": "crypto",
@@ -9,22 +9,22 @@
    "source": "scopri",
    "kind": "signal",
    "dir": -1,
-   "entry": 1.163,
-   "stop": 1.3752259310973647,
-   "tp1": 0.8106935482779962,
+   "entry": 1.181,
+   "stop": 1.3873526503046958,
+   "tp1": 0.838443510053793,
    "tp2": null,
    "zone": null,
-   "grade": "B",
+   "grade": "A",
    "verdict": "sell",
-   "score": -46,
+   "score": -51,
    "bias": "down",
-   "date": "2026-11-29",
-   "ts": 1795938019281,
+   "date": "2026-11-30",
+   "ts": 1796027970255,
    "status": "open"
   }
  },
  {
-  "id": "2026-11-29_NASDAQ:AAPL_signal_L",
+  "id": "2026-11-30_NASDAQ:AAPL_signal_L",
   "doc": {
    "symbol": "NASDAQ:AAPL",
    "cls": "stock",
@@ -42,13 +42,13 @@
    "verdict": "buy",
    "score": 51,
    "bias": "up",
-   "date": "2026-11-29",
-   "ts": 1795938019281,
+   "date": "2026-11-30",
+   "ts": 1796027970255,
    "status": "open"
   }
  },
  {
-  "id": "2026-11-29_NASDAQ:MU_signal_S",
+  "id": "2026-11-30_NASDAQ:MU_signal_S",
   "doc": {
    "symbol": "NASDAQ:MU",
    "cls": "stock",
@@ -66,13 +66,13 @@
    "verdict": "sell",
    "score": -43,
    "bias": "flat",
-   "date": "2026-11-29",
-   "ts": 1795938019281,
+   "date": "2026-11-30",
+   "ts": 1796027970256,
    "status": "open"
   }
  },
  {
-  "id": "2026-11-29_NYSE:UNH_signal_S",
+  "id": "2026-11-30_NYSE:UNH_signal_S",
   "doc": {
    "symbol": "NYSE:UNH",
    "cls": "stock",
@@ -90,13 +90,13 @@
    "verdict": "sell",
    "score": -45,
    "bias": "flat",
-   "date": "2026-11-29",
-   "ts": 1795938019281,
+   "date": "2026-11-30",
+   "ts": 1796027970256,
    "status": "open"
   }
  },
  {
-  "id": "2026-11-29_NYSE:WMT_signal_L",
+  "id": "2026-11-30_NYSE:WMT_signal_L",
   "doc": {
    "symbol": "NYSE:WMT",
    "cls": "stock",
@@ -114,13 +114,13 @@
    "verdict": "buy",
    "score": 58,
    "bias": "up",
-   "date": "2026-11-29",
-   "ts": 1795938019281,
+   "date": "2026-11-30",
+   "ts": 1796027970256,
    "status": "open"
   }
  },
  {
-  "id": "2026-11-29_AMEX:XLK_signal_S",
+  "id": "2026-11-30_AMEX:XLK_signal_S",
   "doc": {
    "symbol": "AMEX:XLK",
    "cls": "etf",
@@ -138,13 +138,13 @@
    "verdict": "sell",
    "score": -43,
    "bias": "flat",
-   "date": "2026-11-29",
-   "ts": 1795938019281,
+   "date": "2026-11-30",
+   "ts": 1796027970256,
    "status": "open"
   }
  },
  {
-  "id": "2026-11-29_NASDAQ:QQQ_signal_S",
+  "id": "2026-11-30_NASDAQ:QQQ_signal_S",
   "doc": {
    "symbol": "NASDAQ:QQQ",
    "cls": "etf",
@@ -162,13 +162,13 @@
    "verdict": "sell",
    "score": -41,
    "bias": "flat",
-   "date": "2026-11-29",
-   "ts": 1795938019281,
+   "date": "2026-11-30",
+   "ts": 1796027970256,
    "status": "open"
   }
  },
  {
-  "id": "2026-11-29_NYMEX:NG1!_signal_L",
+  "id": "2026-11-30_NYMEX:NG1!_signal_L",
   "doc": {
    "symbol": "NYMEX:NG1!",
    "cls": "cmd",
@@ -177,41 +177,17 @@
    "source": "scopri",
    "kind": "signal",
    "dir": 1,
-   "entry": 3.490999937057495,
-   "stop": 2.975351163826397,
-   "tp1": 4.301322850272758,
+   "entry": 3.4619998931884766,
+   "stop": 2.9463511199573786,
+   "tp1": 4.272322806403739,
    "tp2": null,
    "zone": null,
    "grade": "C",
    "verdict": "buy",
    "score": 72,
    "bias": "flat",
-   "date": "2026-11-29",
-   "ts": 1795938019281,
-   "status": "open"
-  }
- },
- {
-  "id": "2026-11-29_CBOT:ZS1!_signal_L",
-  "doc": {
-   "symbol": "CBOT:ZS1!",
-   "cls": "cmd",
-   "v": 3,
-   "cluster": "cmd:ZS1!",
-   "source": "scopri",
-   "kind": "signal",
-   "dir": 1,
-   "entry": 1266.25,
-   "stop": 1216.6676501003717,
-   "tp1": 1389.0200866657428,
-   "tp2": null,
-   "zone": null,
-   "grade": "A",
-   "verdict": "buy",
-   "score": 69,
-   "bias": "up",
-   "date": "2026-11-29",
-   "ts": 1795938019281,
+   "date": "2026-11-30",
+   "ts": 1796027970256,
    "status": "open"
   }
  }
