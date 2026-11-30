@@ -1,5 +1,5 @@
 {
- "creato": "2026-11-30T08:02+00:00",
+ "creato": "2026-11-30T21:18+00:00",
  "archivio_fino_a": "2026-11-29",
  "asset": {
   "BTC": {
@@ -22,20 +22,20 @@
    ],
    "crowd_oggi": "short (folla troppo long)",
    "okx_ora": {
-    "prezzo": 59737.5,
-    "var_24h": 0.79,
-    "funding_pct": 0.0055,
-    "ls_folla_okx": 2.88,
-    "ls_folla_okx_24h_fa": 3.08,
-    "cvd_24h_usd_mln": 2.8,
-    "acquisti_aggressivi_pct": 50.0,
-    "oi_usd_mln": 1916.0,
-    "oi_var_24h_pct": -0.37,
-    "liq_long_24h_usd_mln": 0.48,
-    "liq_short_24h_usd_mln": 0.0
+    "prezzo": 58682.3,
+    "var_24h": -2.0,
+    "funding_pct": 0.0002,
+    "ls_folla_okx": 3.54,
+    "ls_folla_okx_24h_fa": 3.06,
+    "cvd_24h_usd_mln": -201.3,
+    "acquisti_aggressivi_pct": 48.7,
+    "oi_usd_mln": 2003.0,
+    "oi_var_24h_pct": 7.01,
+    "liq_long_24h_usd_mln": 0.05,
+    "liq_short_24h_usd_mln": 0.47
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -5.0,
+    "oi_dal_massimo_4g_pct": -0.7,
     "sopra_media20_4h": false,
     "minimo_crescente_4h": false
    },
@@ -69,22 +69,22 @@
    ],
    "crowd_oggi": "nessuno",
    "okx_ora": {
-    "prezzo": 1665.37,
-    "var_24h": 1.22,
-    "funding_pct": 0.0043,
-    "ls_folla_okx": 3.06,
-    "ls_folla_okx_24h_fa": 3.83,
-    "cvd_24h_usd_mln": -57.4,
-    "acquisti_aggressivi_pct": 49.5,
-    "oi_usd_mln": 1147.0,
-    "oi_var_24h_pct": 0.93,
-    "liq_long_24h_usd_mln": 0.3,
-    "liq_short_24h_usd_mln": 0.01
+    "prezzo": 1638.16,
+    "var_24h": -1.0,
+    "funding_pct": 0.0067,
+    "ls_folla_okx": 4.24,
+    "ls_folla_okx_24h_fa": 3.84,
+    "cvd_24h_usd_mln": -169.9,
+    "acquisti_aggressivi_pct": 48.5,
+    "oi_usd_mln": 1140.0,
+    "oi_var_24h_pct": 3.62,
+    "liq_long_24h_usd_mln": 0.23,
+    "liq_short_24h_usd_mln": 0.21
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -2.8,
+    "oi_dal_massimo_4g_pct": -3.3,
     "sopra_media20_4h": false,
-    "minimo_crescente_4h": false
+    "minimo_crescente_4h": true
    },
    "checklist_ripartenza": {
     "cascata_liquidazioni_long": false,
@@ -93,45 +93,45 @@
     "funding_negativo": false,
     "acquisti_aggressivi_tornano": false,
     "prezzo_sopra_media20_4h": false,
-    "minimo_crescente_4h": false
+    "minimo_crescente_4h": true
    }
   },
   "SOL": {
-   "archivio_ultima_candela": "29/11 00:00 UTC",
-   "ls_folla_binance": 3.62,
-   "ls_folla_percentile_90g": 92,
-   "funding_percentile_90g": 70,
-   "acquisti_aggressivi_percentile_90g": 91,
-   "oi_var_24h_percentile_90g": 72,
+   "archivio_ultima_candela": "30/11 00:00 UTC",
+   "ls_folla_binance": 3.88,
+   "ls_folla_percentile_90g": 99,
+   "funding_percentile_90g": 56,
+   "acquisti_aggressivi_percentile_90g": 50,
+   "oi_var_24h_percentile_90g": 29,
    "segnali_validati_72h": [
     {
      "segnale": "folla estrema",
      "lato": "short",
-     "chiusura_ts": 1795795200000,
-     "atr": 1.618448,
-     "quando": "27/11 16:00 UTC",
-     "prezzo_segnale": 72.09,
-     "scade": "30/11 16:00 UTC"
+     "chiusura_ts": 1795996800000,
+     "atr": 1.385305,
+     "quando": "30/11 00:00 UTC",
+     "prezzo_segnale": 71.36,
+     "scade": "03/12 00:00 UTC"
     }
    ],
-   "crowd_oggi": "nessuno",
+   "crowd_oggi": "short (folla troppo long)",
    "okx_ora": {
-    "prezzo": 71.86,
-    "var_24h": 1.7,
-    "funding_pct": 0.0061,
-    "ls_folla_okx": 2.72,
-    "ls_folla_okx_24h_fa": 2.66,
-    "cvd_24h_usd_mln": 10.8,
-    "acquisti_aggressivi_pct": 51.0,
-    "oi_usd_mln": 198.0,
-    "oi_var_24h_pct": -1.61,
-    "liq_long_24h_usd_mln": 0.05,
-    "liq_short_24h_usd_mln": 0.19
+    "prezzo": 71.0,
+    "var_24h": -0.52,
+    "funding_pct": 0.0099,
+    "ls_folla_okx": 2.8,
+    "ls_folla_okx_24h_fa": 2.8,
+    "cvd_24h_usd_mln": -1.1,
+    "acquisti_aggressivi_pct": 49.9,
+    "oi_usd_mln": 195.0,
+    "oi_var_24h_pct": -0.03,
+    "liq_long_24h_usd_mln": 0.63,
+    "liq_short_24h_usd_mln": 0.04
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -6.5,
-    "sopra_media20_4h": true,
-    "minimo_crescente_4h": false
+    "oi_dal_massimo_4g_pct": -7.7,
+    "sopra_media20_4h": false,
+    "minimo_crescente_4h": true
    },
    "checklist_ripartenza": {
     "cascata_liquidazioni_long": false,
@@ -139,17 +139,17 @@
     "leva_scaricata_oi_-10pct": false,
     "funding_negativo": false,
     "acquisti_aggressivi_tornano": false,
-    "prezzo_sopra_media20_4h": true,
-    "minimo_crescente_4h": false
+    "prezzo_sopra_media20_4h": false,
+    "minimo_crescente_4h": true
    }
   },
   "XRP": {
-   "archivio_ultima_candela": "29/11 00:00 UTC",
-   "ls_folla_binance": 2.96,
-   "ls_folla_percentile_90g": 83,
-   "funding_percentile_90g": 39,
-   "acquisti_aggressivi_percentile_90g": 60,
-   "oi_var_24h_percentile_90g": 52,
+   "archivio_ultima_candela": "30/11 00:00 UTC",
+   "ls_folla_binance": 2.98,
+   "ls_folla_percentile_90g": 85,
+   "funding_percentile_90g": 38,
+   "acquisti_aggressivi_percentile_90g": 55,
+   "oi_var_24h_percentile_90g": 41,
    "segnali_validati_72h": [
     {
      "segnale": "folla estrema",
@@ -163,31 +163,31 @@
    ],
    "crowd_oggi": "nessuno",
    "okx_ora": {
-    "prezzo": 0.9463,
-    "var_24h": 1.86,
-    "funding_pct": 0.0065,
-    "ls_folla_okx": 2.86,
-    "ls_folla_okx_24h_fa": 2.76,
-    "cvd_24h_usd_mln": 3.6,
-    "acquisti_aggressivi_pct": 51.1,
+    "prezzo": 0.931,
+    "var_24h": -0.79,
+    "funding_pct": 0.0085,
+    "ls_folla_okx": 2.87,
+    "ls_folla_okx_24h_fa": 2.99,
+    "cvd_24h_usd_mln": -2.8,
+    "acquisti_aggressivi_pct": 49.1,
     "oi_usd_mln": 55.0,
-    "oi_var_24h_pct": -4.19,
-    "liq_long_24h_usd_mln": 0.12,
-    "liq_short_24h_usd_mln": 0.08
+    "oi_var_24h_pct": 1.2,
+    "liq_long_24h_usd_mln": 0.47,
+    "liq_short_24h_usd_mln": 0.04
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -14.5,
-    "sopra_media20_4h": true,
-    "minimo_crescente_4h": false
+    "oi_dal_massimo_4g_pct": -13.5,
+    "sopra_media20_4h": false,
+    "minimo_crescente_4h": true
    },
    "checklist_ripartenza": {
     "cascata_liquidazioni_long": false,
     "folla_non_piu_long_estrema": false,
     "leva_scaricata_oi_-10pct": true,
     "funding_negativo": false,
-    "acquisti_aggressivi_tornano": true,
-    "prezzo_sopra_media20_4h": true,
-    "minimo_crescente_4h": false
+    "acquisti_aggressivi_tornano": false,
+    "prezzo_sopra_media20_4h": false,
+    "minimo_crescente_4h": true
    }
   },
   "BNB": {
@@ -200,22 +200,22 @@
    "segnali_validati_72h": [],
    "crowd_oggi": "nessuno",
    "okx_ora": {
-    "prezzo": 555.42,
-    "var_24h": 0.93,
-    "funding_pct": 0.0093,
-    "ls_folla_okx": 1.64,
-    "ls_folla_okx_24h_fa": 1.56,
-    "cvd_24h_usd_mln": 0.5,
-    "acquisti_aggressivi_pct": 51.0,
+    "prezzo": 549.13,
+    "var_24h": -0.89,
+    "funding_pct": 0.0048,
+    "ls_folla_okx": 1.61,
+    "ls_folla_okx_24h_fa": 1.64,
+    "cvd_24h_usd_mln": -1.7,
+    "acquisti_aggressivi_pct": 46.0,
     "oi_usd_mln": 31.0,
-    "oi_var_24h_pct": 3.39,
-    "liq_long_24h_usd_mln": 0.06,
-    "liq_short_24h_usd_mln": 0.01
+    "oi_var_24h_pct": -0.31,
+    "liq_long_24h_usd_mln": 0.01,
+    "liq_short_24h_usd_mln": 0.0
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -1.7,
-    "sopra_media20_4h": true,
-    "minimo_crescente_4h": false
+    "oi_dal_massimo_4g_pct": -3.1,
+    "sopra_media20_4h": false,
+    "minimo_crescente_4h": true
    },
    "checklist_ripartenza": {
     "cascata_liquidazioni_long": false,
@@ -223,8 +223,8 @@
     "leva_scaricata_oi_-10pct": false,
     "funding_negativo": false,
     "acquisti_aggressivi_tornano": false,
-    "prezzo_sopra_media20_4h": true,
-    "minimo_crescente_4h": false
+    "prezzo_sopra_media20_4h": false,
+    "minimo_crescente_4h": true
    }
   },
   "DOGE": {
@@ -237,31 +237,31 @@
    "segnali_validati_72h": [],
    "crowd_oggi": "nessuno",
    "okx_ora": {
-    "prezzo": 0.05803,
-    "var_24h": 2.89,
-    "funding_pct": 0.0059,
-    "ls_folla_okx": 2.6,
-    "ls_folla_okx_24h_fa": 2.59,
-    "cvd_24h_usd_mln": 4.4,
-    "acquisti_aggressivi_pct": 51.4,
+    "prezzo": 0.05799,
+    "var_24h": 1.03,
+    "funding_pct": 0.01,
+    "ls_folla_okx": 2.58,
+    "ls_folla_okx_24h_fa": 2.67,
+    "cvd_24h_usd_mln": 2.6,
+    "acquisti_aggressivi_pct": 50.8,
     "oi_usd_mln": 57.0,
-    "oi_var_24h_pct": 1.39,
-    "liq_long_24h_usd_mln": 0.24,
-    "liq_short_24h_usd_mln": 0.01
+    "oi_var_24h_pct": 4.42,
+    "liq_long_24h_usd_mln": 0.08,
+    "liq_short_24h_usd_mln": 0.1
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -4.3,
+    "oi_dal_massimo_4g_pct": -4.2,
     "sopra_media20_4h": true,
-    "minimo_crescente_4h": false
+    "minimo_crescente_4h": true
    },
    "checklist_ripartenza": {
     "cascata_liquidazioni_long": false,
     "folla_non_piu_long_estrema": false,
     "leva_scaricata_oi_-10pct": false,
     "funding_negativo": false,
-    "acquisti_aggressivi_tornano": true,
+    "acquisti_aggressivi_tornano": false,
     "prezzo_sopra_media20_4h": true,
-    "minimo_crescente_4h": false
+    "minimo_crescente_4h": true
    }
   },
   "ADA": {
@@ -284,31 +284,31 @@
    ],
    "crowd_oggi": "nessuno",
    "okx_ora": {
-    "prezzo": 0.1446,
-    "var_24h": 1.19,
-    "funding_pct": 0.0042,
-    "ls_folla_okx": 2.57,
-    "ls_folla_okx_24h_fa": 2.52,
-    "cvd_24h_usd_mln": 0.1,
-    "acquisti_aggressivi_pct": 50.2,
-    "oi_usd_mln": 18.0,
-    "oi_var_24h_pct": -0.67,
-    "liq_long_24h_usd_mln": 0.07,
+    "prezzo": 0.1438,
+    "var_24h": 0.14,
+    "funding_pct": 0.01,
+    "ls_folla_okx": 2.48,
+    "ls_folla_okx_24h_fa": 2.64,
+    "cvd_24h_usd_mln": 1.4,
+    "acquisti_aggressivi_pct": 53.2,
+    "oi_usd_mln": 17.0,
+    "oi_var_24h_pct": -1.55,
+    "liq_long_24h_usd_mln": 0.0,
     "liq_short_24h_usd_mln": 0.01
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -10.0,
+    "oi_dal_massimo_4g_pct": -11.6,
     "sopra_media20_4h": false,
-    "minimo_crescente_4h": false
+    "minimo_crescente_4h": true
    },
    "checklist_ripartenza": {
     "cascata_liquidazioni_long": false,
     "folla_non_piu_long_estrema": false,
     "leva_scaricata_oi_-10pct": true,
     "funding_negativo": false,
-    "acquisti_aggressivi_tornano": false,
+    "acquisti_aggressivi_tornano": true,
     "prezzo_sopra_media20_4h": false,
-    "minimo_crescente_4h": false
+    "minimo_crescente_4h": true
    }
   },
   "LINK": {
@@ -331,20 +331,20 @@
    ],
    "crowd_oggi": "short (folla troppo long)",
    "okx_ora": {
-    "prezzo": 9.107,
-    "var_24h": -1.52,
-    "funding_pct": 0.0019,
-    "ls_folla_okx": 2.07,
-    "ls_folla_okx_24h_fa": 1.95,
-    "cvd_24h_usd_mln": -0.8,
-    "acquisti_aggressivi_pct": 48.7,
+    "prezzo": 9.084,
+    "var_24h": -1.13,
+    "funding_pct": -0.0006,
+    "ls_folla_okx": 2.02,
+    "ls_folla_okx_24h_fa": 2.09,
+    "cvd_24h_usd_mln": -0.0,
+    "acquisti_aggressivi_pct": 50.0,
     "oi_usd_mln": 18.0,
-    "oi_var_24h_pct": -5.08,
-    "liq_long_24h_usd_mln": 0.05,
+    "oi_var_24h_pct": -0.8,
+    "liq_long_24h_usd_mln": 0.03,
     "liq_short_24h_usd_mln": 0.01
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -7.0,
+    "oi_dal_massimo_4g_pct": -7.3,
     "sopra_media20_4h": false,
     "minimo_crescente_4h": false
    },
@@ -352,7 +352,7 @@
     "cascata_liquidazioni_long": false,
     "folla_non_piu_long_estrema": false,
     "leva_scaricata_oi_-10pct": false,
-    "funding_negativo": false,
+    "funding_negativo": true,
     "acquisti_aggressivi_tornano": false,
     "prezzo_sopra_media20_4h": false,
     "minimo_crescente_4h": false
@@ -378,20 +378,20 @@
    ],
    "crowd_oggi": "nessuno",
    "okx_ora": {
-    "prezzo": 6.417,
-    "var_24h": 0.08,
-    "funding_pct": 0.0014,
-    "ls_folla_okx": 1.87,
-    "ls_folla_okx_24h_fa": 1.85,
-    "cvd_24h_usd_mln": -1.1,
-    "acquisti_aggressivi_pct": 45.9,
+    "prezzo": 6.414,
+    "var_24h": -0.09,
+    "funding_pct": -0.0102,
+    "ls_folla_okx": 1.99,
+    "ls_folla_okx_24h_fa": 1.97,
+    "cvd_24h_usd_mln": 0.8,
+    "acquisti_aggressivi_pct": 53.6,
     "oi_usd_mln": 9.0,
-    "oi_var_24h_pct": -3.09,
-    "liq_long_24h_usd_mln": 0.06,
+    "oi_var_24h_pct": 8.39,
+    "liq_long_24h_usd_mln": 0.02,
     "liq_short_24h_usd_mln": 0.0
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -14.5,
+    "oi_dal_massimo_4g_pct": -10.6,
     "sopra_media20_4h": false,
     "minimo_crescente_4h": false
    },
@@ -399,46 +399,46 @@
     "cascata_liquidazioni_long": false,
     "folla_non_piu_long_estrema": true,
     "leva_scaricata_oi_-10pct": true,
-    "funding_negativo": false,
-    "acquisti_aggressivi_tornano": false,
+    "funding_negativo": true,
+    "acquisti_aggressivi_tornano": true,
     "prezzo_sopra_media20_4h": false,
     "minimo_crescente_4h": false
    }
   },
   "TRX": {
-   "archivio_ultima_candela": "29/11 00:00 UTC",
-   "ls_folla_binance": 1.0,
-   "ls_folla_percentile_90g": 3,
-   "funding_percentile_90g": 63,
-   "acquisti_aggressivi_percentile_90g": 98,
-   "oi_var_24h_percentile_90g": 50,
+   "archivio_ultima_candela": "30/11 00:00 UTC",
+   "ls_folla_binance": 0.98,
+   "ls_folla_percentile_90g": 1,
+   "funding_percentile_90g": 50,
+   "acquisti_aggressivi_percentile_90g": 82,
+   "oi_var_24h_percentile_90g": 58,
    "segnali_validati_72h": [
     {
      "segnale": "folla estrema",
      "lato": "long",
-     "chiusura_ts": 1795910400000,
-     "atr": 0.001898,
-     "quando": "29/11 00:00 UTC",
-     "prezzo_segnale": 0.29941,
-     "scade": "02/12 00:00 UTC"
+     "chiusura_ts": 1795996800000,
+     "atr": 0.002005,
+     "quando": "30/11 00:00 UTC",
+     "prezzo_segnale": 0.29823,
+     "scade": "03/12 00:00 UTC"
     }
    ],
    "crowd_oggi": "long (folla troppo short)",
    "okx_ora": {
-    "prezzo": 0.29853,
-    "var_24h": -0.55,
-    "funding_pct": -0.0076,
-    "ls_folla_okx": 3.09,
-    "ls_folla_okx_24h_fa": 3.01,
-    "cvd_24h_usd_mln": -0.9,
-    "acquisti_aggressivi_pct": 44.8,
+    "prezzo": 0.29468,
+    "var_24h": -1.41,
+    "funding_pct": -0.0234,
+    "ls_folla_okx": 3.05,
+    "ls_folla_okx_24h_fa": 3.09,
+    "cvd_24h_usd_mln": -0.8,
+    "acquisti_aggressivi_pct": 44.0,
     "oi_usd_mln": 20.0,
-    "oi_var_24h_pct": -0.21,
-    "liq_long_24h_usd_mln": 0.0,
+    "oi_var_24h_pct": -0.87,
+    "liq_long_24h_usd_mln": 0.01,
     "liq_short_24h_usd_mln": 0.0
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -8.2,
+    "oi_dal_massimo_4g_pct": -9.1,
     "sopra_media20_4h": false,
     "minimo_crescente_4h": false
    },
@@ -453,50 +453,40 @@
    }
   },
   "SUI": {
-   "archivio_ultima_candela": "29/11 00:00 UTC",
-   "ls_folla_binance": 1.98,
-   "ls_folla_percentile_90g": 25,
-   "funding_percentile_90g": 76,
-   "acquisti_aggressivi_percentile_90g": 90,
-   "oi_var_24h_percentile_90g": 42,
-   "segnali_validati_72h": [
-    {
-     "segnale": "folla estrema",
-     "lato": "long",
-     "chiusura_ts": 1795694400000,
-     "atr": 0.019914,
-     "quando": "26/11 12:00 UTC",
-     "prezzo_segnale": 0.6694,
-     "scade": "29/11 12:00 UTC"
-    }
-   ],
+   "archivio_ultima_candela": "30/11 00:00 UTC",
+   "ls_folla_binance": 1.97,
+   "ls_folla_percentile_90g": 23,
+   "funding_percentile_90g": 74,
+   "acquisti_aggressivi_percentile_90g": 74,
+   "oi_var_24h_percentile_90g": 43,
+   "segnali_validati_72h": [],
    "crowd_oggi": "nessuno",
    "okx_ora": {
-    "prezzo": 0.6582,
-    "var_24h": 1.21,
-    "funding_pct": 0.01,
-    "ls_folla_okx": 2.72,
-    "ls_folla_okx_24h_fa": 2.61,
-    "cvd_24h_usd_mln": 1.1,
-    "acquisti_aggressivi_pct": 52.0,
-    "oi_usd_mln": 17.0,
-    "oi_var_24h_pct": 0.82,
-    "liq_long_24h_usd_mln": 0.2,
-    "liq_short_24h_usd_mln": 0.04
+    "prezzo": 0.6513,
+    "var_24h": -0.5,
+    "funding_pct": 0.0065,
+    "ls_folla_okx": 2.56,
+    "ls_folla_okx_24h_fa": 2.75,
+    "cvd_24h_usd_mln": 0.5,
+    "acquisti_aggressivi_pct": 50.9,
+    "oi_usd_mln": 16.0,
+    "oi_var_24h_pct": 0.88,
+    "liq_long_24h_usd_mln": 0.07,
+    "liq_short_24h_usd_mln": 0.01
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -13.9,
+    "oi_dal_massimo_4g_pct": -10.7,
     "sopra_media20_4h": false,
-    "minimo_crescente_4h": false
+    "minimo_crescente_4h": true
    },
    "checklist_ripartenza": {
     "cascata_liquidazioni_long": false,
     "folla_non_piu_long_estrema": true,
     "leva_scaricata_oi_-10pct": true,
     "funding_negativo": false,
-    "acquisti_aggressivi_tornano": true,
+    "acquisti_aggressivi_tornano": false,
     "prezzo_sopra_media20_4h": false,
-    "minimo_crescente_4h": false
+    "minimo_crescente_4h": true
    }
   },
   "LTC": {
@@ -509,20 +499,20 @@
    "segnali_validati_72h": [],
    "crowd_oggi": "nessuno",
    "okx_ora": {
-    "prezzo": 43.61,
-    "var_24h": 0.58,
+    "prezzo": 43.19,
+    "var_24h": -1.35,
     "funding_pct": 0.01,
-    "ls_folla_okx": 2.7,
-    "ls_folla_okx_24h_fa": 2.49,
-    "cvd_24h_usd_mln": 0.0,
-    "acquisti_aggressivi_pct": 50.1,
+    "ls_folla_okx": 2.66,
+    "ls_folla_okx_24h_fa": 2.73,
+    "cvd_24h_usd_mln": -1.3,
+    "acquisti_aggressivi_pct": 47.7,
     "oi_usd_mln": 20.0,
-    "oi_var_24h_pct": -1.37,
-    "liq_long_24h_usd_mln": 0.13,
-    "liq_short_24h_usd_mln": 0.01
+    "oi_var_24h_pct": 2.94,
+    "liq_long_24h_usd_mln": 0.12,
+    "liq_short_24h_usd_mln": 0.0
    },
    "contesto_4h": {
-    "oi_dal_massimo_4g_pct": -9.1,
+    "oi_dal_massimo_4g_pct": -9.2,
     "sopra_media20_4h": false,
     "minimo_crescente_4h": false
    },
@@ -539,14 +529,14 @@
  },
  "mercato": {
   "ora": {
-   "t": 1796025725187,
-   "tot": 2051421601321.3037,
-   "btc": 58.4730219977224,
-   "eth": 9.912219339590402,
-   "usdt": 8.45807118448226,
-   "usdc": 3.377163812792114,
-   "var24h_tot": -2.1752623114814713,
-   "alt": 19.77952366541283
+   "t": 1796073514308,
+   "tot": 2054231517495.1013,
+   "btc": 57.50010608602785,
+   "eth": 9.755109528110607,
+   "usdt": 8.44057695871218,
+   "usdc": 3.363254212008463,
+   "var24h_tot": -3.0528925317612843,
+   "alt": 20.9409532151409
   },
   "fa7": {
    "t": 1795394894507,
