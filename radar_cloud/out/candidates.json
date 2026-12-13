@@ -1,30 +1,6 @@
 [
  {
-  "id": "2026-12-12_BINANCE:DOGEUSDT_signal_S",
-  "doc": {
-   "symbol": "BINANCE:DOGEUSDT",
-   "cls": "crypto",
-   "v": 3,
-   "cluster": "crypto",
-   "source": "scopri",
-   "kind": "signal",
-   "dir": -1,
-   "entry": 0.04806,
-   "stop": 0.05761700100851647,
-   "tp1": 0.03285149511802066,
-   "tp2": null,
-   "zone": null,
-   "grade": "A",
-   "verdict": "sell",
-   "score": -48,
-   "bias": "down",
-   "date": "2026-12-12",
-   "ts": 1797087290603,
-   "status": "open"
-  }
- },
- {
-  "id": "2026-12-12_BINANCE:LINKUSDT_signal_S",
+  "id": "2026-12-13_BINANCE:LINKUSDT_signal_S",
   "doc": {
    "symbol": "BINANCE:LINKUSDT",
    "cls": "crypto",
@@ -33,22 +9,22 @@
    "source": "scopri",
    "kind": "signal",
    "dir": -1,
-   "entry": 7.219,
-   "stop": 8.664024387961053,
-   "tp1": 5.04702267763159,
+   "entry": 7.216,
+   "stop": 8.59298693167812,
+   "tp1": 5.145699353437681,
    "tp2": null,
    "zone": null,
-   "grade": "B",
+   "grade": "A",
    "verdict": "sell",
-   "score": -49,
+   "score": -50,
    "bias": "down",
-   "date": "2026-12-12",
-   "ts": 1797087290603,
+   "date": "2026-12-13",
+   "ts": 1797168960265,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-12_NASDAQ:META_signal_L",
+  "id": "2026-12-13_NASDAQ:META_signal_L",
   "doc": {
    "symbol": "NASDAQ:META",
    "cls": "stock",
@@ -66,13 +42,13 @@
    "verdict": "buy",
    "score": 49,
    "bias": "flat",
-   "date": "2026-12-12",
-   "ts": 1797087290603,
+   "date": "2026-12-13",
+   "ts": 1797168960265,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-12_NASDAQ:NFLX_level_S",
+  "id": "2026-12-13_NASDAQ:NFLX_level_S",
   "doc": {
    "symbol": "NASDAQ:NFLX",
    "cls": "stock",
@@ -90,13 +66,13 @@
    "verdict": "trim",
    "score": -24,
    "bias": "down",
-   "date": "2026-12-12",
-   "ts": 1797087290603,
+   "date": "2026-12-13",
+   "ts": 1797168960265,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-12_NASDAQ:PLTR_signal_L",
+  "id": "2026-12-13_NASDAQ:PLTR_signal_L",
   "doc": {
    "symbol": "NASDAQ:PLTR",
    "cls": "stock",
@@ -114,13 +90,13 @@
    "verdict": "buy",
    "score": 40,
    "bias": "up",
-   "date": "2026-12-12",
-   "ts": 1797087290603,
+   "date": "2026-12-13",
+   "ts": 1797168960265,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-12_NYSE:WMT_level_L",
+  "id": "2026-12-13_NYSE:WMT_level_L",
   "doc": {
    "symbol": "NYSE:WMT",
    "cls": "stock",
@@ -138,13 +114,13 @@
    "verdict": "hold",
    "score": 22,
    "bias": "up",
-   "date": "2026-12-12",
-   "ts": 1797087290604,
+   "date": "2026-12-13",
+   "ts": 1797168960265,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-12_NYSE:ADM_signal_S",
+  "id": "2026-12-13_NYSE:ADM_signal_S",
   "doc": {
    "symbol": "NYSE:ADM",
    "cls": "stock",
@@ -162,13 +138,13 @@
    "verdict": "sell",
    "score": -80,
    "bias": "flat",
-   "date": "2026-12-12",
-   "ts": 1797087290604,
+   "date": "2026-12-13",
+   "ts": 1797168960265,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-12_MIL:ISP_signal_S",
+  "id": "2026-12-13_MIL:ISP_signal_S",
   "doc": {
    "symbol": "MIL:ISP",
    "cls": "stock",
@@ -186,13 +162,13 @@
    "verdict": "sell",
    "score": -40,
    "bias": "flat",
-   "date": "2026-12-12",
-   "ts": 1797087290604,
+   "date": "2026-12-13",
+   "ts": 1797168960265,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-12_AMEX:XLU_signal_S",
+  "id": "2026-12-13_AMEX:XLU_signal_S",
   "doc": {
    "symbol": "AMEX:XLU",
    "cls": "etf",
@@ -210,13 +186,13 @@
    "verdict": "sell",
    "score": -51,
    "bias": "flat",
-   "date": "2026-12-12",
-   "ts": 1797087290604,
+   "date": "2026-12-13",
+   "ts": 1797168960266,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-12_NYMEX:NG1!_signal_L",
+  "id": "2026-12-13_NYMEX:NG1!_signal_L",
   "doc": {
    "symbol": "NYMEX:NG1!",
    "cls": "cmd",
@@ -232,10 +208,10 @@
    "zone": null,
    "grade": "A",
    "verdict": "buy",
-   "score": 66,
+   "score": 63,
    "bias": "flat",
-   "date": "2026-12-12",
-   "ts": 1797087290604,
+   "date": "2026-12-13",
+   "ts": 1797168960266,
    "status": "open"
   }
  }
