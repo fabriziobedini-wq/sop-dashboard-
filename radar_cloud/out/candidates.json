@@ -1,6 +1,6 @@
 [
  {
-  "id": "2026-12-20_BINANCE:AAVEUSDT_level_S",
+  "id": "2026-12-21_BINANCE:AAVEUSDT_level_S",
   "doc": {
    "symbol": "BINANCE:AAVEUSDT",
    "cls": "crypto",
@@ -9,22 +9,22 @@
    "source": "scopri",
    "kind": "level",
    "dir": -1,
-   "entry": 95.3,
-   "stop": 102.7530058859392,
-   "tp1": 72.25260117718784,
-   "tp2": 59.252601177187834,
+   "entry": 94.3,
+   "stop": 102.55636260837211,
+   "tp1": 72.21327252167443,
+   "tp2": 59.21327252167442,
    "zone": 95.64,
    "grade": "C",
    "verdict": "trim",
-   "score": -23,
+   "score": -32,
    "bias": "down",
-   "date": "2026-12-20",
-   "ts": 1797743807750,
+   "date": "2026-12-21",
+   "ts": 1797832349287,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-20_NASDAQ:META_signal_L",
+  "id": "2026-12-21_NASDAQ:META_signal_L",
   "doc": {
    "symbol": "NASDAQ:META",
    "cls": "stock",
@@ -42,13 +42,13 @@
    "verdict": "buy",
    "score": 74,
    "bias": "up",
-   "date": "2026-12-20",
-   "ts": 1797743807750,
+   "date": "2026-12-21",
+   "ts": 1797832349287,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-20_NASDAQ:NFLX_level_S",
+  "id": "2026-12-21_NASDAQ:NFLX_level_S",
   "doc": {
    "symbol": "NASDAQ:NFLX",
    "cls": "stock",
@@ -66,13 +66,13 @@
    "verdict": "trim",
    "score": -12,
    "bias": "down",
-   "date": "2026-12-20",
-   "ts": 1797743807750,
+   "date": "2026-12-21",
+   "ts": 1797832349287,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-20_NASDAQ:PLTR_signal_L",
+  "id": "2026-12-21_NASDAQ:PLTR_signal_L",
   "doc": {
    "symbol": "NASDAQ:PLTR",
    "cls": "stock",
@@ -90,13 +90,13 @@
    "verdict": "buy",
    "score": 82,
    "bias": "up",
-   "date": "2026-12-20",
-   "ts": 1797743807750,
+   "date": "2026-12-21",
+   "ts": 1797832349287,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-20_EURONEXT:MC_signal_S",
+  "id": "2026-12-21_EURONEXT:MC_signal_S",
   "doc": {
    "symbol": "EURONEXT:MC",
    "cls": "stock",
@@ -114,13 +114,13 @@
    "verdict": "sell",
    "score": -55,
    "bias": "down",
-   "date": "2026-12-20",
-   "ts": 1797743807750,
+   "date": "2026-12-21",
+   "ts": 1797832349287,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-20_EURONEXT:ASML_signal_L",
+  "id": "2026-12-21_EURONEXT:ASML_signal_L",
   "doc": {
    "symbol": "EURONEXT:ASML",
    "cls": "stock",
@@ -138,13 +138,13 @@
    "verdict": "buy",
    "score": 40,
    "bias": "flat",
-   "date": "2026-12-20",
-   "ts": 1797743807750,
+   "date": "2026-12-21",
+   "ts": 1797832349287,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-20_AMEX:XLK_level_S",
+  "id": "2026-12-21_AMEX:XLK_level_S",
   "doc": {
    "symbol": "AMEX:XLK",
    "cls": "etf",
@@ -162,13 +162,13 @@
    "verdict": "trim",
    "score": -22,
    "bias": "flat",
-   "date": "2026-12-20",
-   "ts": 1797743807750,
+   "date": "2026-12-21",
+   "ts": 1797832349287,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-20_NASDAQ:SMH_level_S",
+  "id": "2026-12-21_NASDAQ:SMH_level_S",
   "doc": {
    "symbol": "NASDAQ:SMH",
    "cls": "etf",
@@ -186,13 +186,13 @@
    "verdict": "trim",
    "score": -23,
    "bias": "flat",
-   "date": "2026-12-20",
-   "ts": 1797743807750,
+   "date": "2026-12-21",
+   "ts": 1797832349288,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-20_NASDAQ:QQQ_signal_L",
+  "id": "2026-12-21_NASDAQ:QQQ_signal_L",
   "doc": {
    "symbol": "NASDAQ:QQQ",
    "cls": "etf",
@@ -210,8 +210,56 @@
    "verdict": "buy",
    "score": 45,
    "bias": "flat",
-   "date": "2026-12-20",
-   "ts": 1797743807751,
+   "date": "2026-12-21",
+   "ts": 1797832349288,
+   "status": "open"
+  }
+ },
+ {
+  "id": "2026-12-21_CBOT:ZC1!_signal_S",
+  "doc": {
+   "symbol": "CBOT:ZC1!",
+   "cls": "cmd",
+   "v": 3,
+   "cluster": "cmd:ZC1!",
+   "source": "scopri",
+   "kind": "signal",
+   "dir": -1,
+   "entry": 448.5,
+   "stop": 453.5,
+   "tp1": 418.3612745533983,
+   "tp2": 407.9442079144923,
+   "zone": null,
+   "grade": "B",
+   "verdict": "sell",
+   "score": -41,
+   "bias": "flat",
+   "date": "2026-12-21",
+   "ts": 1797832349288,
+   "status": "open"
+  }
+ },
+ {
+  "id": "2026-12-21_CBOT:ZC1!_level_S",
+  "doc": {
+   "symbol": "CBOT:ZC1!",
+   "cls": "cmd",
+   "v": 3,
+   "cluster": "cmd:ZC1!",
+   "source": "scopri",
+   "kind": "level",
+   "dir": -1,
+   "entry": 448.5,
+   "stop": 461.9710395724615,
+   "tp1": 407.9442079144923,
+   "tp2": 400.1942079144923,
+   "zone": 453.5,
+   "grade": "C",
+   "verdict": "sell",
+   "score": -41,
+   "bias": "flat",
+   "date": "2026-12-21",
+   "ts": 1797832349288,
    "status": "open"
   }
  }
