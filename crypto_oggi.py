@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fotografia del giorno sulle crypto: dove si sta spostando il denaro nei derivati.
 Usa solo i due segnali che hanno passato il backtest (BACKTEST_DERIVATI.md):
-  1) liquidazioni (sostituto): candela 4h oltre 2,5 ATR con OI in calo oltre il 2% -> entrata contraria, 72 ore
+  1) liquidazioni (sostituto): candela 4h oltre 2,5 ATR con OI in calo oltre il 2% -> entrata contraria, 72 ore.
+     SOSPESO dal 25/12/2026: su dic 2021 - ott 2024 rende -0,08% (217 casi). Resta nel registro come BLOCK, senza avvisi.
   2) long/short della folla estremo (percentile 95/5 sugli ultimi 90 giorni) -> entrata contraria, 72 ore
 Il resto (funding, OI, volume aggressivo/CVD, liquidazioni reali OKX) è solo contesto: da solo non ha vantaggio.
 Dati: archivio Binance Futures fino a ieri (data.binance.vision) + istantanea OKX in tempo reale.
@@ -145,6 +146,13 @@ def k_atr(segnale):
         return 3.0
 
 
+SOSPESI = {'liquidazioni': 'segnale sospeso dal 25/12/2026: non regge su altri tre anni di dati'}
+
+
+def sospeso(segnale):
+    return SOSPESI.get(segnale.split(' (')[0])
+
+
 def budget(reg):
     for r in reg:  # R e unità di rischio per tutti
         if not r.get('atr') and r.get('stop_indicativo'):
@@ -163,8 +171,9 @@ def budget(reg):
         live = [q for q in ordered if q is not r and q.get('decisione') == 'PASS' and q['chiusura_ts'] <= t < q['scade_ts']]
         today = [q for q in ordered if q is not r and q.get('decisione') == 'PASS' and t - 86400000 < q['chiusura_ts'] <= t]
         week = sum(q.get('risultato_R') or 0 for q in ordered if q.get('decisione') == 'PASS' and q['scade_ts'] <= t and t - q['scade_ts'] < 7 * 86400000)
-        why = None
-        if any(q['asset'] == r['asset'] for q in live): why = f"c'è già un segnale aperto su {r['asset']}"
+        why = sospeso(r['segnale'])
+        if why: pass
+        elif any(q['asset'] == r['asset'] for q in live): why = f"c'è già un segnale aperto su {r['asset']}"
         elif len(live) >= MAX_OPEN: why = f"già {MAX_OPEN} segnali aperti"
         elif sum(1 for q in live if q['lato'] == r['lato']) >= MAX_SAME_SIDE: why = f"già {MAX_SAME_SIDE} segnali {r['lato']} aperti: le crypto si muovono insieme"
         elif len(today) >= MAX_PER_DAY: why = f"già {MAX_PER_DAY} segnali nelle ultime 24 ore"
@@ -245,7 +254,7 @@ def main():
         if lv:
             row['contesto_4h'] = lv['contesto']
             row['segnali_validati_72h'] = [x for x in row.get('segnali_validati_72h', []) if x['segnale'] != 'liquidazioni'] + lv['segnali']
-        # checklist "fine della discesa": solo descrittiva, tranne la cascata di liquidazioni (validata)
+        # checklist "fine della discesa": solo descrittiva
         o = row['okx_ora']; c4 = row.get('contesto_4h', {})
         row['checklist_ripartenza'] = {
             'cascata_liquidazioni_long': any(x['lato'] == 'long' and 'liquidazioni' in x['segnale'] for x in row.get('segnali_validati_72h', [])),
@@ -304,12 +313,14 @@ def main():
     sent = json.load(open(sent_p)) if os.path.exists(sent_p) else []
     for a, r in res['asset'].items():
         for x in r.get('segnali_validati_72h', []):
+            if sospeso(x['segnale']):
+                continue
             key = f"{a}|{x['segnale']}|{x['quando']}"
             if key in sent:
                 continue
             sent.append(key)
             ck = r.get('checklist_ripartenza', {})
-            rr = next((q for q in reg if q['asset'] == a and q['chiusura_ts'] == x.get('chiusura_ts')), {})
+            rr = next((q for q in reg if q['asset'] == a and q['chiusura_ts'] == x.get('chiusura_ts') and not sospeso(q['segnale'])), {})
             send_tg(f"<b>Crypto: segnale validato</b>\n{a} — <b>{x['lato'].upper()}</b> ({x['segnale']})\n"
                     f"Entrata {x['prezzo_segnale']} (candela del {x['quando']}). Uscita dopo 72 ore: {x['scade']}.\n"
                     f"Budget: <b>{rr.get('decisione', '?')}</b> ({rr.get('motivo', '')}). "
