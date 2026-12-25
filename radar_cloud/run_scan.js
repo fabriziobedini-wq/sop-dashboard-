@@ -5,6 +5,8 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const DIR = __dirname, OUT = path.join(DIR, 'out');
 const bars = JSON.parse(fs.readFileSync(path.join(OUT, 'bars.json'), 'utf8'));
+const earnPath = path.join(OUT, 'earnings.json');
+const earn = fs.existsSync(earnPath) ? JSON.parse(fs.readFileSync(earnPath, 'utf8')) : { ok: false, date: {} };
 const html = fs.readFileSync(path.join(DIR, 'radar.html'), 'utf8');
 
 const stub = `(()=>{
@@ -14,7 +16,9 @@ const stub = `(()=>{
       if(tool === "mcp-tv-get-ohlcv"){ const b = BARS[input.symbol]; if(!b) return Promise.reject(new Error("simbolo non disponibile"));
         return Promise.resolve({content:[], payload:{bars: b.slice(-(input.count||300))}}); }
       if(tool === "mcp-tv-get-news") return Promise.resolve({content:[], payload:{data:{headlines:[]}}});
-      if(tool === "mcp-tv-get-earnings-calendar") return Promise.resolve({content:[], payload:{data:[]}});
+      if(tool === "mcp-tv-get-earnings-calendar") { const E = window.__EARN;
+        if(!E.ok && !Object.keys(E.date).length) return Promise.reject(new Error("calendario trimestrali non disponibile"));
+        return Promise.resolve({content:[], payload:{data:(input.symbols||[]).filter(s=>E.date[s]).map(s=>({symbol:s, next_date:E.date[s]}))}}); }
       return Promise.resolve({content:[], payload:{data:{symbols:[]}}}); },
     listTools(){ return Promise.resolve({servers:[]}); } });
   const subs = [];
@@ -42,7 +46,7 @@ const stub = `(()=>{
   const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.route(/fonts\./, r => r.abort());
   await pg.route('http://radar.local/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
-  await pg.addInitScript(`window.__BARS=${JSON.stringify(bars)};`);
+  await pg.addInitScript(`window.__BARS=${JSON.stringify(bars)};window.__EARN=${JSON.stringify(earn)};`);
   await pg.addInitScript(stub);
   await pg.goto('http://radar.local/');
   await pg.waitForTimeout(4000);
@@ -62,5 +66,5 @@ const stub = `(()=>{
   fs.writeFileSync(path.join(OUT, 'candidates.json'), JSON.stringify(cand, null, 1));
   const tail = {}; for (const [s, arr] of Object.entries(bars)) tail[s] = arr.slice(-90);
   fs.writeFileSync(path.join(OUT, 'bars_tail.json'), JSON.stringify(tail));
-  console.log(`scansione: ${st.scans.latest.rows.length} asset analizzati, ${st.scans.latest.fail} non riusciti, ${cand.length} proposte nuove; errori pagina: ${errs.length ? errs.join(' | ') : 'nessuno'}`);
+  console.log(`scansione: ${st.scans.latest.rows.length} asset analizzati, ${st.scans.latest.fail} non riusciti, ${cand.length} proposte nuove; trimestrali: ${earn.ok ? Object.keys(earn.date).length + ' nei prossimi 7 giorni' : 'calendario incompleto'}; errori pagina: ${errs.length ? errs.join(' | ') : 'nessuno'}`);
 })();

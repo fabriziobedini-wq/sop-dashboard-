@@ -481,7 +481,9 @@ body.locked{overflow:hidden}
 
   /* ---------- support / resistance setups ---------- */
   const PIV=5, LOOK=250, HZ=30, STOPA=1.0, ENTA=0.2;
-  const RULES_V=3, MIN_RR=1.5, MAX_STOP_ATR=3, MAX_CLUSTER=3, SIG_STOP_ATR=2.5;
+  const RULES_V=4, MIN_RR=1.5, MAX_STOP_ATR=3, MAX_CLUSTER=3, SIG_STOP_ATR=2.5;
+  // Regole 4: short sospesi su azioni ed ETF (prova storica 2011-2026: in media -1,7% a operazione)
+  const SHORT_OFF=new Set(["stock","etf"]), shortOff=(sym,dir)=>dir<0&&SHORT_OFF.has(classOf(sym));
   const shortOK=s=>s.score<=-40&&s.R>25&&s.bias!=="up";
   const sigStop=(s,a,dir)=>dir>0?Math.max(s.lo20,s.last-SIG_STOP_ATR*a):Math.min(s.hi20,s.last+SIG_STOP_ATR*a);
   const TECH=new Set(["AAPL","MSFT","NVDA","AMZN","GOOGL","META","TSLA","AVGO","AMD","MU","NFLX","PLTR","QQQ","SMH","XLK","ASML","SAP","SOXL","ARKK"]);
@@ -813,7 +815,8 @@ body.locked{overflow:hidden}
     const fav = aligned["1"]?1:(aligned["-1"]&&shortOK(d.s))?-1:0;
     const sdir = v.k==="buy"?1:(v.k==="sell"&&shortOK(d.s))?-1:0;
     let sig;
-    if(!sdir) sig={kind:"signal",none:true,msg:`Il giudizio è ${v.t}${bias?" con bias "+biasTf()+" "+BIAS[bias][0].toLowerCase():""}: nessuna operazione da aprire adesso. Sotto trovi i piani condizionati ai livelli${fav?", con quello coerente con il giudizio in evidenza":""}.`};
+    if(shortOff(sym,sdir)) sig={kind:"signal",none:true,msg:"Il giudizio è Vendi: se hai già questo titolo è un segnale di uscita. Lo short su azioni ed ETF è sospeso, perché nella prova storica 2011-2026 ha perso in media l'1,7% a operazione."};
+    else if(!sdir) sig={kind:"signal",none:true,msg:`Il giudizio è ${v.t}${bias?" con bias "+biasTf()+" "+BIAS[bias][0].toLowerCase():""}: nessuna operazione da aprire adesso. Sotto trovi i piani condizionati ai livelli${fav?", con quello coerente con il giudizio in evidenza":""}.`};
     else {
       const E=live, St=sigStop({...d.s,last:live},a,sdir);
       if(sdir>0?live<=St+0.2*a:live>=St-0.2*a) sig={kind:"signal",none:true,msg:"Il prezzo è già sul livello di uscita del giudizio: entrare adesso non lascia spazio allo stop."};
@@ -836,6 +839,7 @@ body.locked{overflow:hidden}
     if(!x||x.none) return null;
     const today=new Date().toISOString().slice(0,10), side=x.dir>0?"Compra":"Vendi";
     if(tf!=="1D") return ["no","Esclusa dallo storico","Lo storico usa solo la vista giornaliera: passa a Giornaliero."];
+    if(shortOff(sym,x.dir)) return ["no","Short sospeso","Su azioni ed ETF il radar non propone più short: nella prova storica 2011-2026 hanno perso in media."];
     if(x.contro) return ["no","Esclusa dallo storico","Va contro il giudizio o il bias."];
     if(!x.tps||!x.tps.length) return ["no","Esclusa dallo storico","Manca un target su cui misurarla."];
     { const d=data[sym], entry=x.kind==="signal"?x.E:(d?d.live:x.E), chk=v2Check(x,entry,x.a);
@@ -861,7 +865,7 @@ body.locked{overflow:hidden}
     const rr=tgt!=null?Math.abs(tgt-x.E)/Math.abs(x.E-x.St):null;
     return `<div class="sizebox" style="background:var(--surface);border:1px solid var(--line)">
       <span class="label">Strategia e orizzonte</span>
-      <span><strong>Breve-medio termine (swing), non un investimento di lungo periodo.</strong> Durata massima ${HZ} ${unit}: scadenza il <strong>${exp}</strong>.${medBars!=null?` Nei casi passati il TP1 è arrivato in mediana dopo ${medBars} ${crypto?"giorni":"sedute"}.`:""}</span>
+      <span><strong>Breve-medio termine (swing), non un investimento di lungo periodo.</strong> Durata massima ${HZ} ${unit}: scadenza il <strong>${exp}</strong>.${medBars!=null?` Nei casi passati l'obiettivo è arrivato in mediana dopo ${medBars} ${crypto?"giorni":"sedute"}.`:""}</span>
       ${chk.ok?"":`<span style="color:var(--warn)"><strong>Non proposta con le regole attuali:</strong> ${esc(chk.why)}</span>`}
       <span><strong>Regole di uscita, decise prima di entrare:</strong> esci al target ${tgt!=null?fmtP(tgt):"—"}${rr!=null?` (${numIt(rr,1)} volte il rischio)`:""}; esci subito se il prezzo tocca lo stop (${fmtP(x.St)}); se alla scadenza non è successo né l'uno né l'altro, chiudi al prezzo di quel giorno.${tp2}</span>
       <span class="status">Le oscillazioni tra lo stop e il target sono normali e già messe in conto: finché lo stop non viene toccato l'operazione è viva, anche se per qualche giorno sei in perdita. Lo stop invece si rispetta anche se gli indicatori restano positivi: è lì che l'idea si è dimostrata sbagliata.</span></div>`;
@@ -872,7 +876,7 @@ body.locked{overflow:hidden}
       [typeof fav==="object"?!!fav[String(x.dir)]:(fav!==0&&x.dir===fav), "Nella stessa direzione del giudizio e del bias"],
       [enough, "Almeno 10 casi storici simili su cui misurarla"],
       [enough&&ref.avgR>0.1, "Risultato medio storico positivo"],
-      [enough&&ref.rate>=0.5, "TP1 raggiunto prima dello stop in almeno metà dei casi"],
+      [enough&&ref.rate>=0.5, "Obiettivo proposto raggiunto prima dello stop in almeno metà dei casi"],
       [!!x.tps&&x.tps.some(t=>t.rr>=MIN_RR), "Rischio/rendimento almeno 1:1,5"],
       [!eventFor(sym||selected), "Nessuno sblocco di token o trimestrale nei prossimi giorni"]
     ];
@@ -900,19 +904,20 @@ body.locked{overflow:hidden}
         <td class="num">${pc(t.own)}<span class="status" style="display:block;font-size:.72rem">${t.own.n} casi</span></td>
         <td class="num">${pc(t.all)}<span class="status" style="display:block;font-size:.72rem">${t.all.n} casi</span></td>
         <td class="num ${ref.avgR>0?"pos":ref.avgR<0?"neg":""}">${avgR(ref)}</td></tr>`}).join("");
-      const main=x.tps[0], ref=main?(main.own.n>=10?main.own:main.all):null;
+      // le statistiche riguardano l'obiettivo che il radar propone davvero (il primo ad almeno MIN_RR volte il rischio)
+      const mchk=v2Check(x,x.kind==="signal"?x.E:d.live,x.a), main=mchk.ok?mchk.t:x.tps[0], tn="TP"+(x.tps.indexOf(main)+1), ref=main?(main.own.n>=10?main.own:main.all):null;
       const rel=ref&&ref.n>=30?["Discreta","p-up"]:ref&&ref.n>=10?["Bassa","p-warn"]:["Insufficiente","p-down"];
       let sentence;
       if(ref&&ref.n){
         const [lo,hi]=wilson(ref.w,ref.n);
-        sentence=`Il TP1 è stato raggiunto prima dello stop nel ${Math.round(ref.rate*100)}% dei ${ref.n} casi ${main.own.n>=10?"su questo asset":"sugli asset della lista"}; con questo numero di casi il valore vero sta plausibilmente tra il ${Math.round(lo*100)}% e il ${Math.round(hi*100)}%.`;
+        sentence=`Il ${tn}${mchk.ok?", l'obiettivo proposto,":""} è stato raggiunto prima dello stop nel ${Math.round(ref.rate*100)}% dei ${ref.n} casi ${main.own.n>=10?"su questo asset":"sugli asset della lista"}; con questo numero di casi il valore vero sta plausibilmente tra il ${Math.round(lo*100)}% e il ${Math.round(hi*100)}%.`;
         sentence+= ref.avgR>0?` In media il setup ha reso ${avgR(ref)} per operazione: rischiando 100 €, circa ${Math.round(ref.avgR*100)} € di guadagno medio.`:` In media il setup ha perso ${avgR(ref)} per operazione: con questo obiettivo non ha pagato.`;
-        if(ref.medBars!=null) sentence+=` Quando il TP1 è arrivato, ci sono volute in mediana ${ref.medBars} barre.`;
+        if(ref.medBars!=null) sentence+=` Quando il ${tn} è arrivato, ci sono volute in mediana ${ref.medBars} barre.`;
       } else if(main) sentence="Non ci sono ancora abbastanza casi storici simili per stimare quanto sia affidabile il TP.";
       else sentence="Nessun obiettivo disponibile: non ci sono livelli né abbastanza storico per stimarne uno.";
       const proj=x.q50!=null?`<p class="snote" style="margin:0">Dopo ${x.kind==="signal"?"i segnali passati":"i tocchi passati"} (${x.base==="asset"?"su questo asset":"sugli asset della lista"}), il prezzo si è mosso a favore di almeno ${num(x.q50)} ATR nella metà dei casi, cioè fino a ${fmtP(x.E+x.dir*x.q50*x.a)}, e di almeno ${num(x.q75)} ATR in un caso su quattro, fino a ${fmtP(x.E+x.dir*x.q75*x.a)}. Il conteggio si ferma allo stop o dopo ${HZ} barre.</p>`:"";
       const against=d.s.bias&&((x.dir>0&&d.s.bias==="down")||(x.dir<0&&d.s.bias==="up"));
-      const bsent=main&&main.bias.n>=5?` Con lo stesso bias di oggi, in passato il TP1 è arrivato nel ${Math.round(main.bias.rate*100)}% dei ${main.bias.n} casi.`:"";
+      const bsent=main&&main.bias.n>=5?` Con lo stesso bias di oggi, in passato il ${tn} è arrivato nel ${Math.round(main.bias.rate*100)}% dei ${main.bias.n} casi.`:"";
       const biasNote=against?`<p class="snote" style="margin:0;color:var(--warn)">Questo setup va contro il bias ${biasTf()} ${BIAS[d.s.bias][0].toLowerCase()}.${bsent}</p>`:(bsent?`<p class="snote" style="margin:0">Bias ${biasTf()} ${BIAS[d.s.bias][0].toLowerCase()}.${bsent}</p>`:"");
       const Q=quality(x, P.aligned, main, ref, selected);
       const controNote = x.contro?`<p class="snote" style="margin:0;color:var(--warn)">Il giudizio è ${P.v.t}${d.s.bias?" con bias "+biasTf()+" "+BIAS[d.s.bias][0].toLowerCase():""}: questo setup va nella direzione opposta. Ha senso solo se il livello tiene e il giudizio cambia, quindi la size non viene proposta.</p>`:"";
@@ -922,14 +927,14 @@ body.locked{overflow:hidden}
         ${(()=>{ const r=recState(selected,x); return r?`<div><span class="pill ${REC_CLS[r[0]]}">${r[1]}</span> <span class="status">${esc(r[2])}</span></div>`:""; })()}
         <p class="status" style="margin:0">${x.desc?esc(x.desc):`${x.dir>0?"Supporto":"Resistenza"} a ${fmtP(x.lvl.p)}, ${x.lvl.n>1?"formato da "+x.lvl.n+" minimi/massimi vicini":"un minimo/massimo locale"} nelle ultime ${LOOK} barre`}</p>
         <div>${row("Entrata",x.E,"")}${row("Stop",x.St,"neg")}${tpRows}</div>
-        ${x.tps.length?horizonBox(selected,x,(()=>{const m=x.tps[0];const r=m.own.n>=10?m.own:m.all;return r&&r.n?r.medBars:null;})()):""}
+        ${x.tps.length?horizonBox(selected,x,ref&&ref.n?ref.medBars:null):""}
         ${x.tps.length?`<div class="scroll"><table class="mini" style="min-width:440px;margin-top:0"><thead><tr><th>Obiettivo</th><th class="num">Raggiunto · asset</th><th class="num">Raggiunto · lista</th><th class="num">Risultato medio</th></tr></thead><tbody>${rows}</tbody></table></div>`:""}
         <p style="margin:0;font-size:.9rem">${sentence}</p>
         <div><span class="label">Affidabilità della stima</span> <span class="pill ${rel[1]}">${rel[0]}</span></div>
         ${proj}${biasNote}${controNote}
         <div><span class="label">Solidità dell'operazione</span> <span class="pill ${Q.cls}">${Q.label}</span>
           <ul class="checks" style="margin-top:6px">${Q.checks.map(([ok,t])=>`<li><span class="ck ${ok?"y":"n"}">${ok?"✓":"✕"}</span><span>${t}</span></li>`).join("")}</ul></div>
-        ${x.contro?"":sizeBox(x)}
+        ${x.contro||shortOff(selected,x.dir)?"":sizeBox(x)}
       </div>`;
     };
     box.innerHTML=`${card(P.sig)}
@@ -1113,13 +1118,16 @@ body.locked{overflow:hidden}
       oi[sym]={label,tone,oc,pc};
     }catch(e){ /* futures data not available for this asset */ }
   }
+  async function loadEarnings(syms){
+    if(!syms.length) return true;
+    try{ const r=await mcp.callTool(SERVER,"mcp-tv-get-earnings-calendar",{symbols:syms},{cache:{staleTime:3600000}}); syms.forEach(x=>{ delete earnings[x]; }); Object.assign(earnings,parseEarnings(r.payload,syms)); return true; }catch(e){ return false; }
+  }
   async function loadExtras(){
     if(!mcp) return;
     try{ const r=await mcp.callTool(SERVER,TOOL,{symbol:"FX:EURUSD",interval:"1D",count:5},{cache:{staleTime:600000}}); const b=(r.payload&&r.payload.bars)||[]; if(b.length&&isFinite(b[b.length-1].c)) eurusd=b[b.length-1].c; }catch(e){}
     renderAll();
     const st=list.filter(s=>classOf(s)==="stock");
-    if(st.length){ try{ const r=await mcp.callTool(SERVER,"mcp-tv-get-earnings-calendar",{symbols:st},{cache:{staleTime:3600000}}); earnings=parseEarnings(r.payload,st); earnState="ready"; }catch(e){ earnState="none"; } }
-    else earnState="ready";
+    earnState=await loadEarnings(st)?"ready":"none";
     for(const s of list.filter(isCrypto)) await loadOI(s);
     renderAll(); trackProposals();
   }
@@ -1137,10 +1145,11 @@ body.locked{overflow:hidden}
     if(!mcp||scan.state==="running") return;
     const todo=UNIVERSE.filter(x=>!list.includes(x));
     scan={state:"running",rows:[],done:0,fail:0,total:todo.length,limited:false}; renderDiscover();
+    scan.earn=await loadEarnings(todo.filter(x=>classOf(x)==="stock"));
     const q=todo.slice();
     const worker=async()=>{ while(q.length){ const sym=q.shift();
       try{ const b=await dailyBars(sym); const A=b&&fullAnalysis(b,"1D",false);
-        if(A){ scanData[sym]=A; const v=verdictOf(A.s,null);
+        if(A){ scanData[sym]=A; const v=verdictOf(A.s,classOf(sym)==="stock"?eventFor(sym):null);
           const ops=planCandidates(sym,A).map(c=>({dir:c.x.dir,kind:c.x.kind,grade:c.g[0],entry:c.entry,stop:c.x.St,tp1:c.tp}));
           scan.rows.push({symbol:sym,k:v.k,score:A.s.score,bias:A.s.bias,R:A.s.R,traction:A.s.traction,ch7:A.ch7,ch30:A.ch30,live:A.live,ops}); }
         else scan.fail++;
@@ -1214,9 +1223,9 @@ body.locked{overflow:hidden}
           <td>${addBtn(r.symbol)}</td></tr>`).join("")}</tbody></table></div>`:'<p class="status" style="margin:6px 0 0">Nessuna entrata pronta oggi.</p>'}`
         +group("Da comprare secondo le regole","Giudizio Compra: trend, momentum e volumi allineati, bias non ribassista, prezzo non tirato.",R.filter(r=>r.k==="buy").sort((a,b)=>b.score-a.score))
         +group("Stanno prendendo piede","Volumi sopra 1,5 volte la media con prezzo in salita, ma senza un giudizio Compra pieno.",R.filter(r=>r.traction&&r.k!=="buy").sort((a,b)=>b.score-a.score))
-        +group("Forti ma tirati","Segnale positivo con RSI alto o contro il bias: da tenere d'occhio per un ritracciamento.",R.filter(r=>r.k==="wait").sort((a,b)=>b.score-a.score))
-        +group("Candidati short","Giudizio Vendi con punteggio ≤ −40 e bias settimanale non rialzista.",R.filter(r=>r.k==="sell"&&r.bias!=="up"&&r.score<=-40).sort((a,b)=>a.score-b.score))
-        +`<p class="snote">${R.length} asset analizzati${scan.fail?`, ${scan.fail} non disponibili`:""}${scan.limited?" (TradingView ha limitato alcune richieste)":""}. Escludo quelli già nel radar. Aggiungi un asset per vedere il piano operativo, la prova sul passato e le notizie.</p>`;
+        +group("Forti ma tirati","Segnale positivo con RSI alto, contro il bias o con la trimestrale entro 7 giorni: da tenere d'occhio per un ritracciamento.",R.filter(r=>r.k==="wait").sort((a,b)=>b.score-a.score))
+        +group("Candidati short","Solo crypto e materie prime: giudizio Vendi con punteggio ≤ −40 e bias settimanale non rialzista. Su azioni ed ETF gli short sono sospesi.",R.filter(r=>!shortOff(r.symbol,-1)&&r.k==="sell"&&r.bias!=="up"&&r.score<=-40).sort((a,b)=>a.score-b.score))
+        +`<p class="snote">${R.length} asset analizzati${scan.fail?`, ${scan.fail} non disponibili`:""}${scan.limited?" (TradingView ha limitato alcune richieste)":""}${scan.earn===false?". Date delle trimestrali non disponibili: controllale prima di comprare un'azione":""}. Escludo quelli già nel radar. Aggiungi un asset per vedere il piano operativo, la prova sul passato e le notizie.</p>`;
     }
     $("dsc-scan").innerHTML=sh;
     // news scan
@@ -1244,7 +1253,7 @@ body.locked{overflow:hidden}
   /* ---------- proposal tracking ---------- */
   const GRADE = {"p-up":["A","Solida","p-up"],"p-warn":["B","Discreta","p-warn"],"p-down":["C","Debole","p-down"]};
   const PSTATUS = {open:["In corso","p-neu"],tp1:["TP1 raggiunto","p-up"],tp2:["TP2 raggiunto","p-up"],stop:["Stop","p-down"],timeout:["Scaduta","p-warn"]};
-  function gradeOf(x,P,sym){ const main=x.tps[0], ref=main?(main.own.n>=10?main.own:main.all):null; return GRADE[quality(x,P.aligned,main,ref,sym).cls]; }
+  function gradeOf(x,P,sym,main){ const ref=main?(main.own.n>=10?main.own:main.all):null; return GRADE[quality(x,P.aligned,main,ref,sym).cls]; }
   function evalProposal(p,I){
     const bars=I.bars, dir=+p.dir>0?1:-1, entry=+p.entry, stop=+p.stop, tp1=+p.tp1, tp2=p.tp2!=null?+p.tp2:null, risk=Math.abs(entry-stop);
     if(!risk||!isFinite(tp1)) return null;
@@ -1317,16 +1326,17 @@ body.locked{overflow:hidden}
     if(risk>MAX_STOP_ATR*a) return {ok:false,why:`Stop troppo lontano (${numIt(risk/a,1)} volte l'escursione media giornaliera, massimo ${MAX_STOP_ATR}).`};
     const t=(x.tps||[]).find(t=>(x.dir>0?t.p>entry:t.p<entry)&&Math.abs(t.p-entry)/risk>=MIN_RR);
     if(!t) return {ok:false,why:`Nessun target con almeno ${numIt(MIN_RR,1).replace(",0","")} volte il rischio: si guadagnerebbe meno di quanto si rischia.`};
-    return {ok:true,tp:t.p,tpNext:(x.tps||[]).find(u=>x.dir>0?u.p>t.p:u.p<t.p)};
+    return {ok:true,t,tp:t.p,tpNext:(x.tps||[]).find(u=>x.dir>0?u.p>t.p:u.p<t.p)};
   }
   function clusterBusy(sym,dir){ const c=clusterOf(sym); return proposals.filter(q=>q.status==="open"&&(+q.v||1)>=2&&+q.dir===dir&&clusterOf(q.symbol)===c&&q.symbol!==sym).length>=MAX_CLUSTER; }
   function planCandidates(sym,d){
     const P=computePlan(sym,d); if(!P) return []; const out=[];
     const add=x=>{ const entry=x.kind==="signal"?x.E:d.live;
+      if(shortOff(sym,x.dir)) return;
       const chk=v2Check(x,entry,P.a); if(!chk.ok) return;
       if(x.dir>0?!(x.St<entry&&chk.tp>entry):!(x.St>entry&&chk.tp<entry)) return;
       if(clusterBusy(sym,x.dir)) return;
-      out.push({x,g:gradeOf(x,P,sym),entry,P,tp:chk.tp,tpNext:chk.tpNext}); };
+      out.push({x,g:gradeOf(x,P,sym,chk.t),entry,P,tp:chk.tp,tpNext:chk.tpNext}); };
     if(P.sig&&!P.sig.none&&P.sig.tps.length) add(P.sig);
     for(const x of [P.long,P.short]) if(!x.none&&!x.contro&&x.tps.length&&x.status[0]==="Prezzo nella zona d'ingresso") add(x);
     return out;
