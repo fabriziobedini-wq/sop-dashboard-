@@ -1,6 +1,6 @@
 [
  {
-  "id": "2026-12-26_BINANCE:AAVEUSDT_level_S",
+  "id": "2026-12-27_BINANCE:AAVEUSDT_level_S",
   "doc": {
    "symbol": "BINANCE:AAVEUSDT",
    "cls": "crypto",
@@ -9,22 +9,46 @@
    "source": "scopri",
    "kind": "level",
    "dir": -1,
-   "entry": 93.27,
-   "stop": 102.10978268346207,
-   "tp1": 72.12395653669242,
+   "entry": 94.53,
+   "stop": 101.86122677750049,
+   "tp1": 72.0742453555001,
    "tp2": null,
    "zone": 95.64,
    "grade": "C",
    "verdict": "trim",
-   "score": -23,
+   "score": -31,
    "bias": "down",
-   "date": "2026-12-26",
-   "ts": 1798265397634,
+   "date": "2026-12-27",
+   "ts": 1798351082703,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-26_NASDAQ:META_signal_L",
+  "id": "2026-12-27_BINANCE:UNIUSDT_level_S",
+  "doc": {
+   "symbol": "BINANCE:UNIUSDT",
+   "cls": "crypto",
+   "v": 4,
+   "cluster": "crypto",
+   "source": "scopri",
+   "kind": "level",
+   "dir": -1,
+   "entry": 4.538,
+   "stop": 4.931332307050178,
+   "tp1": 3.7122664614100356,
+   "tp2": 3.4362664614100358,
+   "zone": 4.62,
+   "grade": "C",
+   "verdict": "trim",
+   "score": -30,
+   "bias": "flat",
+   "date": "2026-12-27",
+   "ts": 1798351082703,
+   "status": "open"
+  }
+ },
+ {
+  "id": "2026-12-27_NASDAQ:META_signal_L",
   "doc": {
    "symbol": "NASDAQ:META",
    "cls": "stock",
@@ -42,13 +66,13 @@
    "verdict": "buy",
    "score": 49,
    "bias": "up",
-   "date": "2026-12-26",
-   "ts": 1798265397635,
+   "date": "2026-12-27",
+   "ts": 1798351082703,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-26_NASDAQ:TSLA_signal_L",
+  "id": "2026-12-27_NASDAQ:TSLA_signal_L",
   "doc": {
    "symbol": "NASDAQ:TSLA",
    "cls": "stock",
@@ -66,13 +90,13 @@
    "verdict": "buy",
    "score": 48,
    "bias": "flat",
-   "date": "2026-12-26",
-   "ts": 1798265397635,
+   "date": "2026-12-27",
+   "ts": 1798351082703,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-26_NASDAQ:PLTR_signal_L",
+  "id": "2026-12-27_NASDAQ:PLTR_signal_L",
   "doc": {
    "symbol": "NASDAQ:PLTR",
    "cls": "stock",
@@ -90,13 +114,13 @@
    "verdict": "buy",
    "score": 49,
    "bias": "up",
-   "date": "2026-12-26",
-   "ts": 1798265397635,
+   "date": "2026-12-27",
+   "ts": 1798351082703,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-26_NYSE:V_signal_L",
+  "id": "2026-12-27_NYSE:V_signal_L",
   "doc": {
    "symbol": "NYSE:V",
    "cls": "stock",
@@ -114,13 +138,13 @@
    "verdict": "buy",
    "score": 75,
    "bias": "up",
-   "date": "2026-12-26",
-   "ts": 1798265397635,
+   "date": "2026-12-27",
+   "ts": 1798351082704,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-26_MIL:RACE_signal_L",
+  "id": "2026-12-27_MIL:RACE_signal_L",
   "doc": {
    "symbol": "MIL:RACE",
    "cls": "stock",
@@ -138,13 +162,13 @@
    "verdict": "buy",
    "score": 71,
    "bias": "up",
-   "date": "2026-12-26",
-   "ts": 1798265397635,
+   "date": "2026-12-27",
+   "ts": 1798351082704,
    "status": "open"
   }
  },
  {
-  "id": "2026-12-26_CBOT:ZC1!_signal_S",
+  "id": "2026-12-27_CBOT:ZC1!_signal_S",
   "doc": {
    "symbol": "CBOT:ZC1!",
    "cls": "cmd",
@@ -160,10 +184,10 @@
    "zone": null,
    "grade": "A",
    "verdict": "sell",
-   "score": -47,
+   "score": -42,
    "bias": "flat",
-   "date": "2026-12-26",
-   "ts": 1798265397636,
+   "date": "2026-12-27",
+   "ts": 1798351082704,
    "status": "open"
   }
  }
