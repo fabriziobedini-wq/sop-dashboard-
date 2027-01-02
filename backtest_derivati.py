@@ -79,14 +79,20 @@ def days():
 def load(asset):
     s = asset + 'USDT'
     cur = END.strftime('%Y-%m')
-    urls_k = [f'{BASE}/monthly/klines/{s}/1h/{s}-1h-{m}.zip' for m in months() if m != cur or END.month != (END + timedelta(days=1)).month]
-    if END.month == (END + timedelta(days=1)).month:  # mese in corso: file giornalieri
-        urls_k += [f'{BASE}/daily/klines/{s}/1h/{s}-1h-{d}.zip' for d in days() if d.startswith(cur)]
+    in_corso = END.month == (END + timedelta(days=1)).month
+    mesi_k = [m for m in months() if m != cur or not in_corso]
+    urls_k = [f'{BASE}/monthly/klines/{s}/1h/{s}-1h-{m}.zip' for m in mesi_k]
+    giorni_k = lambda m: [f'{BASE}/daily/klines/{s}/1h/{s}-1h-{d}.zip' for d in days() if d.startswith(m)]
     urls_f = [f'{BASE}/monthly/fundingRate/{s}/{s}-fundingRate-{m}.zip' for m in months()]
     urls_m = [f'{BASE}/daily/metrics/{s}/{s}-metrics-{d}.zip' for d in days()]
     with ThreadPoolExecutor(THREADS) as ex:
-        K = list(ex.map(fetch, urls_k)); F = list(ex.map(fetch, urls_f)); M = list(ex.map(fetch, urls_m))
-    print(f'{asset}: klines {sum(1 for x in K if x)}/{len(K)} mesi, funding {sum(1 for x in F if x)}/{len(F)}, metrics {sum(1 for x in M if x)}/{len(M)} giorni {LAST_ERR[0]}', flush=True)
+        K = list(ex.map(fetch, urls_k))
+        # Binance pubblica il file mensile solo qualche giorno dopo la fine del mese:
+        # finché manca si usano i file giornalieri, come per il mese in corso
+        mancanti = [m for m, x in zip(mesi_k, K) if not x] + ([cur] if in_corso else [])
+        K += list(ex.map(fetch, [u for m in mancanti for u in giorni_k(m)]))
+        F = list(ex.map(fetch, urls_f)); M = list(ex.map(fetch, urls_m))
+    print(f'{asset}: klines {sum(1 for x in K if x)}/{len(K)} file, funding {sum(1 for x in F if x)}/{len(F)}, metrics {sum(1 for x in M if x)}/{len(M)} giorni {LAST_ERR[0]}', flush=True)
     # barre 4h dalle 1h
     bars = {}
     for b in K:
